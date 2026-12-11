@@ -215,7 +215,7 @@ Evaluasi: kendala terbesar ada di aktuator, bukan di algoritma. Motor TT memilik
 - Performa di lintasan (jarak dan waktu tempuh) belum diukur.
 - Gerak maju lewat remote control web sudah bisa dilakukan. Belok belum bisa, dan gerak mundur baru dicoba beberapa kali serta masih otomatis (belum terkendali dari remote). Pengembangan berikutnya adalah membuat belok dan mundur bekerja.
 
-**Video demonstrasi:** [Demo robot Kelompok 4 ](https://drive.google.com/file/d/197nw2Z6UE3FVNdmP6JKc_4cgyAwEDv2A/view?usp=drive_link)
+**Video demonstrasi:** [Demo robot Kelompok 4 ](https://drive.google.com/file/d/1U_TTMBUIV5AFqBbXJOaox0AN5QTKhDhG/view?usp=drive_link)
 
 ## Struktur Repositori
 
