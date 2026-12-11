@@ -45,7 +45,7 @@ Tujuan proyek ini:
 
 Total dihitung dari komponen yang dibeli saja (baris 7 sampai 11). Komponen yang tidak dibeli (baris 1 sampai 6) tidak diberi harga, sehingga harga pasarnya tidak masuk total. Bukti pembayaran tersedia untuk semua baris yang dibeli.
 
-Sasis dirancang sendiri dalam tiga tingkat: tingkat 1 untuk motor dan L298N, tingkat 2 untuk ESP32 dan stepdown (GY-25 menempel di sisi bawahnya), tingkat 3 untuk baterai dan saklar. Ukuran rancangan: pelat 128 × 86 mm, lebar total dengan roda sekitar 190 mm, tinggi sekitar 150 mm. **[ISI: ukuran hasil ukur pada robot jadi, bila berbeda]**
+Sasis dirancang sendiri dalam tiga tingkat: tingkat 1 untuk motor dan L298N, tingkat 2 untuk ESP32 dan stepdown (GY-25 menempel di sisi bawahnya), tingkat 3 untuk baterai dan saklar. Ukuran rancangan: pelat 128 × 86 mm, lebar total dengan roda sekitar 190 mm, tinggi sekitar 150 mm. 
 
 ![Foto robot dari depan](assets/foto_robot_depan.jpg)
 
