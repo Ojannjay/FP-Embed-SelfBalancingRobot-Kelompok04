@@ -47,11 +47,11 @@ Total dihitung dari komponen yang dibeli saja (baris 7 sampai 11). Komponen yang
 
 Sasis dirancang sendiri dalam tiga tingkat: tingkat 1 untuk motor dan L298N, tingkat 2 untuk ESP32 dan stepdown (GY-25 menempel di sisi bawahnya), tingkat 3 untuk baterai dan saklar. Ukuran rancangan: pelat 128 × 86 mm, lebar total dengan roda sekitar 190 mm, tinggi sekitar 150 mm. 
 
-![Foto robot dari depan](assets/foto depan.jpeg)
+![Foto robot dari depan](assets/Foto%20depan.jpeg)
 
 *Gambar 0a. Robot dilihat dari depan: baterai di tingkat 3, ESP32 dan stepdown di tingkat 2, L298N dan motor di tingkat 1.*
 
-![Foto robot dari belakang](assets/foto belakang.jpeg)
+![Foto robot dari belakang](assets/Foto%20belakang.jpeg)
 
 *Gambar 0b. Robot dilihat dari belakang.*
 
