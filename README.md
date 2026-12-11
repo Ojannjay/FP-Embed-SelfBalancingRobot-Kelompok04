@@ -2,8 +2,6 @@
 
 Final Project Praktikum Sistem Tertanam, Departemen Teknik Komputer ITS, semester gasal 2026/2027.
 
-> Catatan penulisan: semua bagian bertanda **[ISI: ...]** belum diisi dan harus dilengkapi sebelum dikumpulkan.
-
 ## 1. Judul dan Identitas Kelompok
 
 **Judul:** Self-Balancing Robot dua roda berbasis ESP32 dan GY-25 dengan kendali PID
@@ -49,7 +47,13 @@ Total dihitung dari komponen yang dibeli saja (baris 7 sampai 11). Komponen yang
 
 Sasis dirancang sendiri dalam tiga tingkat: tingkat 1 untuk motor dan L298N, tingkat 2 untuk ESP32 dan stepdown (GY-25 menempel di sisi bawahnya), tingkat 3 untuk baterai dan saklar. Ukuran rancangan: pelat 128 × 86 mm, lebar total dengan roda sekitar 190 mm, tinggi sekitar 150 mm. **[ISI: ukuran hasil ukur pada robot jadi, bila berbeda]**
 
-**[ISI: foto robot, simpan di `assets/` lalu tautkan di sini]**
+![Foto robot dari depan](assets/foto_robot_depan.jpg)
+
+*Gambar 0a. Robot dilihat dari depan: baterai di tingkat 3, ESP32 dan stepdown di tingkat 2, L298N dan motor di tingkat 1.*
+
+![Foto robot dari belakang](assets/foto_robot_belakang.jpg)
+
+*Gambar 0b. Robot dilihat dari belakang.*
 
 ## 4. Arsitektur Sistem dan Wiring Diagram
 
@@ -184,7 +188,7 @@ Ringkasan: robot bertahan pada 15 dari 18 rekaman dan jatuh pada 3 rekaman. Data
 **Keterangan status robot:**
 
 - **Berdiri:** robot sudah bisa berdiri sendiri tanpa dipegang, tetapi belum stabil terus-menerus. Pada uji mandiri dengan parameter akhir, robot bertahan sekitar 5 sampai 6 detik dan sering goyang. Angka ini berasal dari pengamatan langsung, bukan dari log. Kolom "Tegak" pada tabel di atas adalah lama rekaman log, sehingga kedua angka tidak diukur dengan cara yang sama dan tidak dibandingkan langsung. Log juga tidak mencatat apakah robot disentuh tangan selama rekaman.
-- **Bergerak:** gerak maju sudah bisa dilakukan lewat remote control di halaman web. Belok **[KONFIRMASI: belum dicoba, atau dicoba tapi belum berhasil?]**. Mundur **[KONFIRMASI]**. Tidak ada data log untuk gerak maju.
+- **Bergerak:** gerak maju sudah bisa dilakukan lewat remote control di halaman web. Belok belum bisa. Gerak mundur baru dicoba beberapa kali dan masih terjadi secara otomatis, belum terkendali dari remote. Tidak ada data log untuk gerak maju maupun mundur.
 
 ## 7. Analisis Kendala dan Evaluasi
 
@@ -209,9 +213,9 @@ Evaluasi: kendala terbesar ada di aktuator, bukan di algoritma. Motor TT memilik
 - Menurunkan frekuensi PWM dari 20 kHz ke 1 kHz adalah perubahan yang paling berpengaruh terhadap deadzone.
 - Menambahkan KD mengubah respon dari ayunan yang membesar lalu jatuh menjadi ayunan terbatas.
 - Performa di lintasan (jarak dan waktu tempuh) belum diukur.
-- Gerak maju lewat remote control web sudah bisa dilakukan. Belok belum berhasil diuji dengan baik **[KONFIRMASI sesuai Bagian 6b]**.
+- Gerak maju lewat remote control web sudah bisa dilakukan. Belok belum bisa, dan gerak mundur baru dicoba beberapa kali serta masih otomatis (belum terkendali dari remote). Pengembangan berikutnya adalah membuat belok dan mundur bekerja.
 
-**Video demonstrasi:** **[ISI: tautan video]**
+**Video demonstrasi:** [Demo robot Kelompok 4 ](https://drive.google.com/file/d/197nw2Z6UE3FVNdmP6JKc_4cgyAwEDv2A/view?usp=drive_link)
 
 ## Struktur Repositori
 
@@ -220,6 +224,6 @@ FP-Embed-SelfBalancingRobot-Kelompok04/
 ├── src/      # firmware ESP32: main.cpp (setup, perintah serial), control.cpp (PID, motor, percobaan), imu_gy25.cpp (parser GY-25),
 │             # params.cpp (simpan ke flash), net.cpp + web.cpp + web_page.h (WiFi, halaman web), bot.h (pin dan parameter)
 ├── test/     # tes_imu_gy25.cpp (cek sudut dan offset IMU), tes_motor_l298n.cpp (cek arah dan deadzone PWM)
-├── assets/   # blok diagram, wiring diagram, grafik respon, ringkasan percobaan
+├── assets/   # blok diagram, wiring diagram, foto robot, grafik respon, ringkasan percobaan
 └── README.md
 ```
