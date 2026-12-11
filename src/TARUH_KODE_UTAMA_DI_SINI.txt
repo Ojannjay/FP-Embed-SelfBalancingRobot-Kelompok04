@@ -1,2 +1,0 @@
-Salin kode utama yang terakhir dipakai di robot (src/balancing.cpp dari project PlatformIO)
-ke folder ini dengan nama main.cpp, lalu hapus file teks ini.
