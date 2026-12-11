@@ -13,8 +13,8 @@ Final Project Praktikum Sistem Tertanam, Departemen Teknik Komputer ITS, semeste
 | No | Nama lengkap | NRP |
 |---|---|---|
 | 1 | Nur Rahman Fauzan | 5024231069 |
-| 2 | **[ISI: nama]** | **[ISI: NRP]** |
-| 3 | **[ISI: nama]** | **[ISI: NRP]** |
+| 2 | Andriy Shevtiyan | 5024231080 |
+| 3 | Alif Aryo Pradipto | 5024241086 |
 
 ## 2. Latar Belakang dan Tujuan
 
@@ -93,19 +93,23 @@ Yang dikerjakan firmware:
 - **Parsing frame.** Tiap frame 8 byte: `0xAA`, yaw, pitch, roll (masing-masing 16-bit bertanda, byte tinggi dulu), `0x55`. Nilai dibagi 100 untuk mendapat derajat. Frame dengan byte awal atau akhir yang salah dibuang. Mode kirim otomatis diaktifkan dengan mengirim `0xA5 0x52` saat start.
 - **Koreksi pemasangan.** Modul terpasang terbalik di bawah tingkat 2, sehingga roll terbaca di sekitar ±180°. Firmware menggeser nilainya 180° dan membalik tandanya, sehingga condong ke depan bernilai positif dan posisi tegak berada di sekitar +4°.
 - **Penghalusan laju sudut.** Suku D membutuhkan laju perubahan sudut. Laju dihitung dari selisih dua frame berurutan lalu dihaluskan dengan low-pass orde satu (`laju = 0,7 × laju_lama + 0,3 × laju_baru`) untuk meredam noise.
-- **Pengaman.** Motor dimatikan bila sudut melewati 35° dari setpoint atau bila data IMU berhenti lebih dari 100 ms.
+- **Pengaman.** Motor dimatikan dan terkunci bila sudut melewati 35° dari setpoint, atau bila data IMU berhenti lebih dari 100 ms. Perintah Motor ON hanya diterima bila robot sudah dalam 12° dari setpoint, dan PWM dinaikkan bertahap selama 300 ms setelah Motor ON (soft start).
 
 ### b. Sistem kontrol
 
-Kendali memakai PID pada sudut, dijalankan setiap frame IMU (100 Hz):
+Kendali memakai PID pada sudut, dijalankan setiap frame IMU (100 Hz) di satu task FreeRTOS pada core 1, terpisah dari WiFi dan web:
 
 ```
-error  = sudut − setpoint
-output = KP × error + KI × ∫error dt + KD × laju
-PWM    = tanda(output) × min(DEADZONE + |output|, 255)
+sp      = setpoint + geser − KV × vEst
+error   = sudut − sp
+output  = KP × error + KI × ∫error dt + KD × laju
+komp    = DEADZONE × min(1, |output| / DZ_BAND)
+PWM     = tanda(output) × min(komp + |output|, 255)
+vEst   += (PWM − vEst) × dt / (KV_TAU + dt)
 ```
 
-- **Kompensasi deadzone.** Motor TT tidak bergerak pada PWM kecil, sehingga nilai `DEADZONE` ditambahkan ke setiap perintah yang tidak nol.
+- **Kompensasi deadzone bertahap.** Motor TT tidak bergerak pada PWM kecil. Nilai `DEADZONE` ditambahkan ke perintah dengan rampa linear: penuh saat |output| mencapai `DZ_BAND`, dan mengecil menuju nol untuk output kecil, supaya tidak ada lonjakan PWM di sekitar nol.
+- **Rem kecepatan (KV).** Robot tidak punya encoder, sehingga kecepatan roda diperkirakan dari PWM yang dikirim (filter orde satu dengan konstanta waktu `KV_TAU`). Perkiraan itu menggeser setpoint melawan arah gerak (`− KV × vEst`) supaya robot tidak melaju terus ke satu arah.
 - **Frekuensi PWM 1 kHz.** Lihat Bagian 7 untuk alasannya.
 - **Remote control.** Maju dan mundur dilakukan dengan menggeser setpoint sedikit sehingga robot sengaja condong lalu roda mengejar. Belok dilakukan dengan membedakan PWM kedua roda.
 
@@ -119,7 +123,18 @@ PWM    = tanda(output) × min(DEADZONE + |output|, 255)
 | PD | 12–13 | 0,3–0,4 | bertahan pada sebagian besar percobaan, 3 kali jatuh |
 | PD | 19 | 0,6 | bertahan, ayunan maksimum 13,8° |
 
-**Parameter akhir:** **[ISI/KONFIRMASI: KP, KI, KD, setpoint, deadzone yang benar-benar dipakai saat demo]**. Pada data yang terekam, hasil terbaik diperoleh dengan KP = 10, KI = 0, KD = 0,4, setpoint 4,0°.
+**Parameter akhir** (nilai pada halaman tuning saat uji mandiri):
+
+| Parameter | Nilai | Parameter | Nilai |
+|---|---|---|---|
+| KP | 18 | KV | 0,006 |
+| KI | 0 | Tau KV | 0,4 s |
+| KD | 0,5 | Filter laju | 0,7 |
+| Setpoint | 4,0° | Sudut maju | 1,5° |
+| Deadzone | 100 | PWM belok | 40 |
+| Lebar rampa (`DZ_BAND`) | 20 | | |
+
+Himpunan nilai ini tidak identik dengan salah satu dari 18 rekaman log (deadzone 100 tidak ada di log; rekaman terdekat adalah percobaan ke-16 dengan KP = 19, KD = 0,6). Pada data yang terekam, error RMS terbaik diperoleh dengan KP = 10, KI = 0, KD = 0,4, setpoint 4,0°.
 
 ## 6. Hasil Pengujian dan Data Eksperimen
 
@@ -168,8 +183,8 @@ Ringkasan: robot bertahan pada 15 dari 18 rekaman dan jatuh pada 3 rekaman. Data
 
 **Keterangan status robot:**
 
-- **Berdiri:** **[KONFIRMASI: sudah berhasil berdiri sendiri tanpa dipegang?]** Log menunjukkan error tetap di bawah 25° selama rekaman, tetapi log tidak mencatat apakah robot disentuh tangan selama percobaan.
-- **Bergerak (maju, mundur, belok):** **[ISI: sudah diuji atau belum, dan hasilnya]**. Tidak ada data log untuk gerak maju.
+- **Berdiri:** robot sudah bisa berdiri sendiri tanpa dipegang, tetapi belum stabil terus-menerus. Pada uji mandiri dengan parameter akhir, robot bertahan sekitar 5 sampai 6 detik dan sering goyang. Angka ini berasal dari pengamatan langsung, bukan dari log. Kolom "Tegak" pada tabel di atas adalah lama rekaman log, sehingga kedua angka tidak diukur dengan cara yang sama dan tidak dibandingkan langsung. Log juga tidak mencatat apakah robot disentuh tangan selama rekaman.
+- **Bergerak:** gerak maju sudah bisa dilakukan lewat remote control di halaman web. Belok **[KONFIRMASI: belum dicoba, atau dicoba tapi belum berhasil?]**. Mundur **[KONFIRMASI]**. Tidak ada data log untuk gerak maju.
 
 ## 7. Analisis Kendala dan Evaluasi
 
@@ -181,7 +196,7 @@ Ringkasan: robot bertahan pada 15 dari 18 rekaman dan jatuh pada 3 rekaman. Data
 | Nilai bawaan firmware tidak aman | Setelah ESP32 reset, deadzone kembali ke 180 dan motor membanting ±255 tiap sampel; robot jatuh dan baterai terlepas | Nilai bawaan diperbaiki, parameter disimpan ke flash, motor selalu OFF saat boot, baterai diikat ke sasis |
 | Kabel USB mengganggu saat tuning | Kabel menarik robot dan ESP32 reset tiap Serial Monitor dibuka | Tuning dan pengambilan log dipindah ke WiFi lewat halaman web |
 | Ayunan terus-menerus (limit cycle) | Robot berayun ±5° dengan PWM berpindah ±150 (Gambar 1) | KD ditambahkan sehingga ayunan maksimum turun dari 14° (P saja) menjadi 5–8°. Belum hilang sepenuhnya |
-| Tidak ada umpan balik kecepatan roda | Tanpa encoder, robot cenderung melaju ke satu arah sampai motor mencapai batas | **[ISI: sebutkan bila KI atau rem kecepatan (KV) akhirnya dipakai, beserta nilainya]** |
+| Tidak ada umpan balik kecepatan roda | Tanpa encoder, robot cenderung melaju ke satu arah sampai motor mencapai batas | Rem kecepatan KV = 0,006 (tau 0,4 s) dipakai pada parameter akhir, KI = 0. Pengaruh KV secara terpisah belum dievaluasi |
 | Kemampuan pulih terbatas | Pada 3 dari 18 rekaman error melewati 25° dan robot tidak pulih | Belum terselesaikan. Dugaan penyebab: kecepatan motor TT dan tegangan baterai 2S; tegangan baterai di bawah beban belum diukur |
 
 Evaluasi: kendala terbesar ada di aktuator, bukan di algoritma. Motor TT memiliki deadzone dan backlash yang besar, dan driver L298N mengurangi tegangan yang sampai ke motor. Untuk pengembangan berikutnya, motor dengan encoder dan driver dengan rugi tegangan lebih kecil akan memberi perbaikan paling besar.
@@ -189,11 +204,12 @@ Evaluasi: kendala terbesar ada di aktuator, bukan di algoritma. Motor TT memilik
 ## 8. Kesimpulan dan Video Demonstrasi
 
 - Robot mampu menjaga keseimbangan dengan kendali PD: bertahan pada 15 dari 18 rekaman berdurasi sekitar 15 s, dengan error RMS terbaik 1,87° sampai 2,50°.
+- Robot sudah bisa berdiri sendiri, tetapi belum stabil terus-menerus. Pada uji mandiri dengan parameter akhir (KP = 18, KD = 0,5) robot bertahan sekitar 5 sampai 6 detik dan sering goyang.
 - Robot belum diam sempurna; masih ada ayunan terus-menerus sekitar ±5° akibat deadzone dan backlash motor.
 - Menurunkan frekuensi PWM dari 20 kHz ke 1 kHz adalah perubahan yang paling berpengaruh terhadap deadzone.
 - Menambahkan KD mengubah respon dari ayunan yang membesar lalu jatuh menjadi ayunan terbatas.
 - Performa di lintasan (jarak dan waktu tempuh) belum diukur.
-- **[ISI: kesimpulan tentang gerak maju dan remote control setelah diuji]**
+- Gerak maju lewat remote control web sudah bisa dilakukan. Belok belum berhasil diuji dengan baik **[KONFIRMASI sesuai Bagian 6b]**.
 
 **Video demonstrasi:** **[ISI: tautan video]**
 
@@ -201,7 +217,8 @@ Evaluasi: kendala terbesar ada di aktuator, bukan di algoritma. Motor TT memilik
 
 ```
 FP-Embed-SelfBalancingRobot-Kelompok04/
-├── src/      # kode utama (main.cpp)
+├── src/      # firmware ESP32: main.cpp (setup, perintah serial), control.cpp (PID, motor, percobaan), imu_gy25.cpp (parser GY-25),
+│             # params.cpp (simpan ke flash), net.cpp + web.cpp + web_page.h (WiFi, halaman web), bot.h (pin dan parameter)
 ├── test/     # tes_imu_gy25.cpp (cek sudut dan offset IMU), tes_motor_l298n.cpp (cek arah dan deadzone PWM)
 ├── assets/   # blok diagram, wiring diagram, grafik respon, ringkasan percobaan
 └── README.md
