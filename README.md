@@ -30,22 +30,22 @@ Tujuan proyek ini:
 
 ## 3. Spesifikasi Hardware dan Bill of Materials
 
-| No | Komponen | Spesifikasi | Jumlah | Harga satuan (Rp) | Subtotal (Rp) |
+| No | Komponen | Spesifikasi | Jumlah | Biaya (Rp) | Keterangan pembelian |
 |---|---|---|---|---|---|
-| 1 | Mikrokontroler | ESP32 DevKit (esp32dev) | 1 | **[ISI]** | **[ISI]** |
-| 2 | Papan breakout ESP32 | terminal sekrup | 1 | **[ISI]** | **[ISI]** |
-| 3 | Sensor IMU | GY-25 (MPU6050 + mikrokontroler, keluaran sudut lewat UART) | 1 | 90.000 | 90.000 |
-| 4 | Motor driver | L298N dual H-bridge | 1 | **[ISI]** | **[ISI]** |
-| 5 | Motor DC | Motor gearbox TT kuning 6 V, rasio 1:48, dual shaft | 2 | **[ISI]** | **[ISI]** |
-| 6 | Roda | diameter 65 mm | 2 | **[ISI]** | **[ISI]** |
-| 7 | Baterai | Li-ion 18650, dirangkai seri 2S | 2 | **[ISI]** | **[ISI]** |
-| 8 | Holder baterai | 18650 | 1 | **[ISI]** | **[ISI]** |
-| 9 | Stepdown (buck converter) | diatur ke 5 V | 1 | **[ISI]** | **[ISI]** |
-| 10 | Saklar | rocker | 1 | **[ISI]** | **[ISI]** |
-| 11 | Sasis | 3 tingkat, cetak 3D bahan PLA | 1 set | **[ISI]** | **[ISI]** |
-| 12 | Spacer | kuningan M3 | **[ISI]** | **[ISI]** | **[ISI]** |
-| 13 | Baut, mur, kabel jumper | M3 | **[ISI]** | **[ISI]** | **[ISI]** |
-| | **Total** | | | | **[ISI]** |
+| 1 | Mikrokontroler | ESP32 DevKit (esp32dev) | 1 | tidak dibeli | tidak dihitung dalam total |
+| 2 | Motor driver | L298N dual H-bridge | 1 | tidak dibeli | tidak dihitung dalam total |
+| 3 | Motor DC dan roda | Motor gearbox TT 6 V, rasio 1:48, dual shaft; roda diameter 65 mm | 2 set | tidak dibeli | tidak dihitung dalam total |
+| 4 | Holder baterai | 18650 | 1 | tidak dibeli | tidak dihitung dalam total |
+| 5 | Saklar | rocker | 1 | tidak dibeli | tidak dihitung dalam total |
+| 6 | Kabel jumper | | 1 set | tidak dibeli | tidak dihitung dalam total |
+| 7 | Sensor IMU | GY-25 (MPU6050 + mikrokontroler, keluaran sudut lewat UART) | 1 | 90.000 | Akhishop Electronics, 9 Des 2026 |
+| 8 | Baterai | Li-ion 18650, dirangkai seri 2S | 2 | 40.000 | Berkat Elektronik, 9 Des 2026 |
+| 9 | Paket komponen: papan breakout ESP32 (terminal sekrup), stepdown 5 V, spacer M3, baut dan mur M3 | | 1 paket (4 jenis) | 66.900 | satu kali pembayaran QR ke toko "isee"; harga per jenis tidak dirinci |
+| 10 | Sasis | 3 tingkat (T1, T2, T3), cetak 3D PLA | 1 set | 146.076 | PT Sultan Tiga Dimensi Printing, penawaran SQ.2026.12.00074: Rp131.600 + PPN Rp14.476 |
+| 11 | Biaya kirim cetak 3D | | 1 | 15.500 | transfer Rp13.000 + biaya admin Rp2.500, 9 Des 2026 |
+| | **Total biaya pembelian** | | | **358.476** | |
+
+Total dihitung dari komponen yang dibeli saja (baris 7 sampai 11). Komponen yang tidak dibeli (baris 1 sampai 6) tidak diberi harga, sehingga harga pasarnya tidak masuk total. Bukti pembayaran tersedia untuk semua baris yang dibeli.
 
 Sasis dirancang sendiri dalam tiga tingkat: tingkat 1 untuk motor dan L298N, tingkat 2 untuk ESP32 dan stepdown (GY-25 menempel di sisi bawahnya), tingkat 3 untuk baterai dan saklar. Ukuran rancangan: pelat 128 × 86 mm, lebar total dengan roda sekitar 190 mm, tinggi sekitar 150 mm. **[ISI: ukuran hasil ukur pada robot jadi, bila berbeda]**
 
